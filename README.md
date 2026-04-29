@@ -37,7 +37,10 @@ Default API base URL: `http://localhost:3000/api/v1`
 
 ## Swagger (OpenAPI)
 
-Swagger UI is available at `http://localhost:3000/api-docs`
+Swagger UI is available at:
+
+- `http://localhost:3000/api-docs`
+- `http://127.0.0.1:3000/api-docs`
 
 ## API Endpoints
 
@@ -83,9 +86,27 @@ Request body example:
 - Events are sorted by `timestamp` ascending (tie-breaker `_id`)
 - Supports pagination via `offset` + `limit`
 
-### 4) Complete Session
+### 4) Get All Events for a Session
+
+`GET /api/v1/sessions/:sessionId/events`
+
+Returns all events for the given session, ordered by `timestamp` ascending (tie-breaker `_id`).
+
+### 5) Get Event Detail by Session and Event ID
+
+`GET /api/v1/sessions/:sessionId/events/:eventId`
+
+Returns one event document. If session or event does not exist, returns `404`.
+
+### 6) Complete Session
 
 `POST /api/v1/sessions/:sessionId/complete`
+
+## Module Structure
+
+- `routing` module: versioned route layer (`/api/v1/...`)
+- `sessions` module: session creation, read (with paginated events), completion
+- `events` module: event write + event read endpoints and event data access
 
 ## Assumptions Made
 
